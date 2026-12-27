@@ -1,3 +1,5 @@
+#undef WINVER
+#define WINVER 0x0500 // necessario para MENUINFO e SetMenuInfo
 /* FCE Ultra - NES/Famicom Emulator
 *
 * Copyright notice for this file:
