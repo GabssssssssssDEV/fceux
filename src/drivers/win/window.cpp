@@ -1950,6 +1950,45 @@ LRESULT FAR PASCAL AppWndProc(HWND hWnd,UINT msg,WPARAM wParam,LPARAM lParam)
 				break;
 			#endif
 
+			case 45001:
+			case 45002: {
+				char arq[MAX_PATH] = "";
+				OPENFILENAMEA ofn = { sizeof(ofn) };
+				ofn.hwndOwner = hAppWnd;
+				ofn.lpstrFilter = "Scripts Lua\0*.lua\0";
+				ofn.lpstrFile = arq;
+				ofn.nMaxFile = MAX_PATH;
+				ofn.Flags = OFN_FILEMUSTEXIST | OFN_NOCHANGEDIR;
+				if (GetOpenFileNameA(&ofn)) {
+					if (LOWORD(wParam) == 45001) {
+						FCEU_LoadLuaCode(arq);
+					} else {
+						std::string args = "\"" + std::string(arq) + "\"";
+						ShellExecuteA(hAppWnd, "open", "notepad.exe", args.c_str(), NULL, SW_SHOW);
+					}
+				}
+				break;
+			}
+			case 45003: {
+				static COLORREF extras[16];
+				static HBRUSH pincel = NULL;
+				CHOOSECOLORA cc = { sizeof(cc) };
+				cc.hwndOwner = hAppWnd;
+				cc.lpCustColors = extras;
+				cc.Flags = CC_FULLOPEN;
+				if (ChooseColorA(&cc)) {
+					HBRUSH novo = CreateSolidBrush(cc.rgbResult);
+					MENUINFO mi = { sizeof(mi) };
+					mi.fMask = MIM_BACKGROUND | MIM_APPLYTOSUBMENUS;
+					mi.hbrBack = novo;
+					SetMenuInfo(GetMenu(hAppWnd), &mi);
+					DrawMenuBar(hAppWnd);
+					if (pincel) DeleteObject(pincel);
+					pincel = novo;
+				}
+				break;
+			}
+
 			case MENU_EXIT:
 				DoFCEUExit();
 				break;

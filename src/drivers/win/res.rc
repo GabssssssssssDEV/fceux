@@ -2576,6 +2576,15 @@ BEGIN
         MENUITEM "&Game Genie Decoder/Encoder...", MENU_GAMEGENIEDECODER
         MENUITEM "&iNES Header Editor...",      MENU_INESHEADEREDITOR
     END
+    POPUP "L&ua"
+    BEGIN
+        MENUITEM "&Abrir e executar...",         45001
+        MENUITEM "&Editar script...",            45002
+    END
+    POPUP "La&yout"
+    BEGIN
+        MENUITEM "&Cor do menu...",              45003
+    END
     POPUP "&Help"
     BEGIN
         MENUITEM "&Help...",                    MENU_HELP
